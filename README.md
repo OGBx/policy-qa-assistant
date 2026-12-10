@@ -9,8 +9,10 @@ do not cover the question, the service says so instead of guessing.
 
 ## Quick start
 
-Requires Python 3.10+ (tested on 3.12, macOS Intel) and a free Groq API key
+Requires Python 3.10+ (tested on 3.12, macOS Intel and Windows) and a free Groq API key
 ([console.groq.com/keys](https://console.groq.com/keys)).
+
+macOS / Linux (Windows steps below):
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -40,6 +42,41 @@ Run the evaluation (service must be running) and the offline unit tests:
 python eval/run_eval.py     # writes results.csv
 python -m pytest -q         # 16 tests, stubbed LLM, no API key needed
 ```
+
+### Windows (Command Prompt)
+
+Install Python 3.12 from [python.org](https://www.python.org/downloads/windows/) and tick
+**"Add python.exe to PATH"** in the installer. If `python` opens the Microsoft Store instead, turn off
+the `python.exe` / `python3.exe` entries under *Settings → Apps → Advanced app settings → App
+execution aliases*, then open a new Command Prompt.
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+copy .env.example .env
+notepad .env
+python -m app.main
+```
+
+In a second Command Prompt (`curl` ships with Windows 10+; in cmd, quotes inside the JSON must be
+escaped as `\"`):
+
+```cmd
+curl http://localhost:8000/health
+curl -X POST http://localhost:8000/ask -H "Content-Type: application/json" -d "{\"question\":\"How much paternity leave do I get?\"}"
+```
+
+Evaluation and tests (with the virtual environment activated):
+
+```cmd
+python eval\run_eval.py
+python -m pytest -q
+```
+
+PowerShell users: activate with `.venv\Scripts\Activate.ps1` (run
+`Set-ExecutionPolicy -Scope Process Bypass` first if scripts are blocked) and send requests with
+`Invoke-RestMethod -Method Post -Uri http://localhost:8000/ask -ContentType 'application/json' -Body '{"question":"How much paternity leave do I get?"}'`.
 
 ### Configuration (environment variables, see `.env.example`)
 
