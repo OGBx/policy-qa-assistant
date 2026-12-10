@@ -7,6 +7,10 @@ do not cover the question, the service says so instead of guessing.
 
 *All policy content is fictional (recruitment assessment).*
 
+**Demo video (1:56):** [watch on Google Drive](https://drive.google.com/file/d/15NRj6H54KjdaPflPiwBOtjlS-CXDxVL7/view?usp=sharing): starting the
+service, asking questions from the terminal (answer, cross-document answer, refusal, error
+handling) and running the evaluation. Silent stretches are sped up, and labelled on screen.
+
 ## Quick start
 
 Requires Python 3.10+ (tested on 3.12, macOS Intel and Windows) and a free Groq API key
