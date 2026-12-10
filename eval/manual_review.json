@@ -1,0 +1,6 @@
+{
+  "7": {
+    "outcome": "partially_correct",
+    "notes": "Reporting to IT Support within 24 hours (remote lock/wipe) is correct and correctly cited, but the answer also tells the employee to 'report the theft to the police'. The question says the laptop was lost, not stolen; IT-01 section 2 only requires a police report for theft. The model applied a conditional rule unconditionally."
+  }
+}
